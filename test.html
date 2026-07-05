@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dev Dmt Regedit Vn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0d0a00;
+            --panel-bg: rgba(25, 20, 5, 0.75);
+            --primary: #ffd700; /* Đổi sang màu vàng chính */
+            --primary-glow: rgba(255, 215, 0, 0.4);
+            --danger: #ff4500; /* Thay đổi màu cảnh báo để hợp với tone vàng */
+            --danger-glow: rgba(255, 69, 0, 0.4);
+            --accent: #b8860b; /* Màu vàng đậm bổ trợ */
+            --text-main: #ffffff;
+            --text-sub: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(184, 134, 11, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.15) 0%, transparent 40%),
+                linear-gradient(135deg, #120e00 0%, #1f1800 100%);
+            z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(1px 1px at 25px 40px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1.5px 1.5px at 150px 110px, rgba(255,255,255,0.4), transparent),
+                radial-gradient(2px 2px at 280px 180px, rgba(255, 215, 0, 0.5), transparent);
+            animation: moveStars 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveStars {
+            from { transform: translateY(0); }
+            to { transform: translateY(200px); }
+        }
+
+        h1, h2, h3, .font-cyber, .percent, .loginbtn, .bottom button {
+            font-family: 'Orbitron', sans-serif !important;
+            letter-spacing: 1px;
+        }
+
+        .screen {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .hidden { display: none !important; }
+
+        .card, .panel {
+            width: 100%;
+            max-width: 420px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            border-radius: 24px;
+            padding: 30px 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .permissionBox {
+            position: fixed; inset: 0;
+            background: rgba(13, 10, 0, 0.9);
+            backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center; z-index: 9999;
+        }
+        .permissionCard {
+            width: 90%; max-width: 350px;
+            background: #1f1800;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 25px; border-radius: 20px; text-align: center;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.1);
+        }
+        .permissionCard h3 { color: var(--primary); margin-bottom: 12px; font-size: 20px; }
+        .permissionCard p { color: var(--text-sub); font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+        .permissionCard .btn-group { display: flex; gap: 12px; }
+        .permissionCard button {
+            flex: 1; padding: 12px; border: none; border-radius: 12px; 
+            font-weight: bold; cursor: pointer; font-size: 15px; transition: 0.2s;
+        }
+        .yes { background: var(--primary); color: #000; }
+        .yes:hover { box-shadow: 0 0 15px var(--primary-glow); }
+        .no { background: rgba(255,255,255,0.1); color: #fff; }
+
+        .brand-title {
+            text-align: center; font-size: 26px; font-weight: 800;
+            background: linear-gradient(to right, #ffd700, #ff8c00);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+        .input-group { position: relative; margin-bottom: 20px; }
+        input[type=password] {
+            width: 100%; height: 56px; border: 1px solid rgba(255,255,255,0.1);
+            outline: none; border-radius: 14px; padding: 0 20px; font-size: 18px;
+            background: rgba(0, 0, 0, 0.5); color: white; text-align: center;
+            transition: 0.3s;
+        }
+        input[type=password]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
+        }
+        .loginbtn {
+            width: 100%; height: 56px; border: none; border-radius: 14px;
+            background: linear-gradient(90deg, #ffd700, #ffa500);
+            font-size: 18px; font-weight: 800; color: #000; cursor: pointer;
+            transition: 0.3s; transform: translateY(0);
+        }
+        .loginbtn:active { transform: translateY(2px); }
+        .loginbtn:hover { box-shadow: 0 0 20px var(--primary-glow); }
+        
+        .info {
+            margin-top: 25px; text-align: center; font-size: 13px;
+            line-height: 1.8; color: var(--text-sub);
+            background: rgba(255,255,255,0.03); padding: 15px; border-radius: 14px;
+        }
+        .info a { color: var(--primary); text-decoration: none; word-break: break-all; }
+
+        #mainScreen { align-items: flex-start; padding-top: 40px; }
+        .title { text-align: center; font-size: 24px; font-weight: 800; margin-bottom: 25px; color: #fff; }
+        
+        .stats { display: flex; justify-content: space-between; margin-bottom: 25px; gap: 10px; }
+        .circle {
+            flex: 1; height: 85px; border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            position: relative; overflow: hidden;
+        }
+        .circle::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); }
+        .circle:nth-child(2)::before { background: var(--primary); }
+        .circle:nth-child(3)::before { background: var(--danger); }
+        .percent { font-size: 18px; font-weight: 700; color: #fff; }
+        .circle span { font-size: 10px; color: var(--text-sub); margin-top: 4px; font-weight: 600; }
+
+        .item { display: flex; justify-content: space-between; align-items: center; padding: 16px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .item span { font-size: 15px; font-weight: 600; color: #e2e8f0; }
+
+        .switch { position: relative; display: inline-block; width: 56px; height: 30px; }
+        .switch input { display: none; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background: #334155; transition: .3s; border-radius: 50px; }
+        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 4px; background: white; transition: .3s; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+        .switch input:checked + .slider { background: var(--primary); }
+        .switch input:checked + .slider:before { transform: translateX(26px); }
+        .alwayson { background: rgba(255, 215, 0, 0.2) !important; border: 1px solid var(--primary); }
+        .alwayson:before { transform: translateX(26px); background: var(--primary); }
+
+        .selectbox { margin-top: 20px; }
+        select { width: 100%; height: 52px; border: 1px solid rgba(255,255,255,0.1); outline: none; border-radius: 14px; padding: 0 15px; font-size: 15px; font-weight: 600; background: #1a1500; color: white; cursor: pointer; }
+
+        .loading { margin-top: 20px; width: 100%; height: 8px; background: #2a2000; border-radius: 50px; overflow: hidden; display: none; }
+        .bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--primary), #ffa500); transition: 0.2s; }
+        .status { text-align: center; margin-top: 12px; font-size: 14px; color: var(--primary); font-weight: 600; display: none; }
+
+        .terminal { margin-top: 20px; padding: 15px; border-radius: 14px; border: 1px solid rgba(255, 215, 0, 0.2); background: rgba(0, 0, 0, 0.7); color: var(--primary); font-size: 12px; font-family: monospace !important; display: none; }
+        .terminal-title { font-size: 13px; font-weight: bold; margin-bottom: 8px; color: #fff; }
+        #fakeLogs { font-family: monospace !important; line-height: 1.6; }
+
+        .bottom { display: flex; gap: 12px; margin-top: 25px; }
+        .bottom button { flex: 1; height: 56px; border: none; font-size: 18px; font-weight: 800; border-radius: 14px; color: white; cursor: pointer; transition: 0.3s; }
+        .on { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); color: var(--text-sub); }
+        .off { background: rgba(255, 69, 0, 0.1); border: 1px solid var(--danger); color: var(--danger); }
+        
+        .on.activeBtn { background: var(--primary) !important; color: #000 !important; box-shadow: 0 0 15px var(--primary-glow); border-color: transparent; }
+        .off.activeBtn { background: var(--danger) !important; color: #fff !important; box-shadow: 0 0 15px var(--danger-glow); border-color: transparent; }
+    </style>
+</head>
+
+<body>
+
+    <div id="permissionModal" class="permissionBox">
+        <div class="permissionCard">
+            <h3> Hệ Thống</h3>
+            <p>NHẤN CÓ ĐỂ TIẾP TỤC?</p>
+            <div class="btn-group">
+                <button class="yes" onclick="allowApp()">Có</button>
+                <button class="no" onclick="denyApp()">Không</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="loginScreen">
+        <div class="card">
+            <div class="brand-title">HEADLOCK V1</div>
+            <div class="input-group">
+                <input type="password" id="key" placeholder="Nhập Key để kích hoạt...">
+            </div>
+            <button class="loginbtn" id="loginBtnText" onclick="login()">ĐĂNG NHẬP</button>
+            
+            <div class="info">
+                <strong>Admin:</strong> Dev Dmt Regedit 🇻🇳<br>
+                💬 Mua file liên hệ Zalo: 0388891575<br>
+                📺 Youtube: <a href="https://youtube.com/@dotan67ag?si=XmUrPeJHPt-DGyjj" target="_blank">Đăng ký kênh</a><br>
+                👥 Nhóm Zalo: <a href="https://zalo.me/g/ipasoiohzsyldvymzd5v" target="_blank">Vào Nhóm Hỗ Trợ</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen hidden" id="mainScreen">
+        <div class="panel">
+            <div class="title font-cyber">HEADLOCK V1</div>
+            
+            <div class="stats">
+                <div class="circle"><div class="percent" id="cpu">26%</div><span>PU</span></div>
+                <div class="circle"><div class="percent" id="ram">56%</div><span>RA</span></div>
+                <div class="circle"><div class="percent" id="net">63%</div><span>NE</span></div>
+            </div>
+
+            <div class="item">
+                <span>LOCK  </span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+
+            <div class="item">
+                <span>RAM </span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+
+            <div class="item">
+                <span>SENSi </span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+
+            <div class="item">
+                <span>FIXLAG </span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+
+            <div class="item">
+                <span>BUFF </span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+
+            <div class="item">
+                <span>HEAD </span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+
+            <div class="item">
+                <span>ANTIBAND </span>
+                <label class="switch">
+                    <input type="checkbox" checked disabled>
+                    <span class="slider alwayson"></span>
+                </label>
+            </div>
+
+            <div class="selectbox">
+                <select id="gameSelect">
+                    <option>Chọn Game Free Fire Thường V1</option>
+                    <option>Chọn Game Free Fire Max V1</option>
+                </select>
+            </div>
+
+            <div class="loading" id="loading"><div class="bar" id="bar"></div></div>
+            <div class="status" id="status">Đang tải dữ liệu game...</div>
+
+            <div class="terminal">
+                <div class="terminal-title">📜⚡☠️ Kích Hoạt Tất Cả Terminal Output</div>
+                <div id="fakeLogs"></div>
+            </div>
+
+            <div class="bottom">
+                <button class="on" onclick="startFiles()">ON</button>
+                <button class="off" onclick="resetFiles()">OFF</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const KeyAuth = {
+            name: "dmt",
+            ownerid: "B4z0of3zN3",
+            version: "1.0",
+            url: "https://keyauth.win/api/1.3/"
+        };
+
+        async function login(){
+            let keyInput = document.getElementById("key").value.trim();
+            let btn = document.getElementById("loginBtnText");
+
+            if(!keyInput){
+                alert("⚠️ Vui lòng nhập Key kích hoạt!");
+                return;
+            }
+
+            btn.innerText = "ĐANG XÁC THỰC...";
+            btn.disabled = true;
+
+            try {
+                let initData = new FormData();
+                initData.append("type", "init");
+                initData.append("name", KeyAuth.name);
+                initData.append("ownerid", KeyAuth.ownerid);
+                initData.append("version", KeyAuth.version);
+
+                let initResponse = await fetch(KeyAuth.url, { method: "POST", body: initData });
+                let initResult = await initResponse.json();
+
+                if (!initResult || !initResult.success || !initResult.sessionid) {
+                    alert("⚠️ Khởi tạo thất bại: " + (initResult.message || "Không thể kết nối đến server KeyAuth"));
+                    return;
+                }
+
+                let sessionID = initResult.sessionid;
+
+                let authData = new FormData();
+                authData.append("type", "license");
+                authData.append("key", keyInput);
+                authData.append("name", KeyAuth.name);
+                authData.append("ownerid", KeyAuth.ownerid);
+                authData.append("sessionid", sessionID);
+
+                let authResponse = await fetch(KeyAuth.url, { method: "POST", body: authData });
+                let authResult = await authResponse.json();
+
+                if(authResult && authResult.success === true){
+                    document.getElementById("loginScreen").classList.add("hidden");
+                    document.getElementById("mainScreen").classList.remove("hidden");
+                } else {
+                    let errMsg = authResult && authResult.message ? authResult.message : "Key không đúng!";
+                    alert("⚠️ Thất bại: " + errMsg);
+                }
+            } catch (error) {
+                console.error("KeyAuth Error:", error);
+                alert("⚠️ Lỗi kết nối mạng hoặc chặn CORS trình duyệt.");
+            } finally {
+                btn.innerText = "ĐĂNG NHẬP";
+                btn.disabled = false;
+            }
+        }
+
+        function startFiles(){
+            let load = document.getElementById("loading");
+            let bar = document.getElementById("bar");
+            let status = document.getElementById("status");
+
+            load.style.display = "block";
+            status.style.display = "block";
+            status.innerHTML = "Đang tải dữ liệu game...";
+
+            let width = 0;
+            let run = setInterval(() => {
+                width += 5;
+                bar.style.width = width + "%";
+
+                if(width >= 100){
+                    clearInterval(run);
+                    status.innerHTML = "Loading dữ liệu game thành công";
+                }
+            }, 120);
+        }
+
+        function resetFiles(){
+            document.querySelectorAll('input[type="checkbox"]:not([disabled])').forEach(e => {
+                e.checked = false;
+            });
+            document.getElementById("bar").style.width = "0%";
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("status").style.display = "none";
+        }
+
+        setInterval(() => {
+            document.getElementById("cpu").innerText = Math.floor(Math.random() * 40 + 20) + "%";
+            document.getElementById("ram").innerText = Math.floor(Math.random() * 30 + 50) + "%";
+            document.getElementById("net").innerText = Math.floor(Math.random() * 40 + 60) + "%";
+        }, 2000);
+
+        document.querySelector(".on").addEventListener("click", function(){
+            this.classList.add("activeBtn");
+            document.querySelector(".off").classList.remove("activeBtn");
+            document.querySelector(".terminal").style.display = "block";
+            let l = document.getElementById("fakeLogs");
+            l.innerHTML = "";
+            let lines = [
+                `>[AUTH] Session Active...`,
+                `>[AUTH] Handshake Success.`,
+                ">[CORE] Loading Registry Keys...",
+                ">[SYSTEM] Optimization Applied Successfully!",
+                ">[SUCCESS] Status: ACTIVE"
+            ];
+            let i = 0;
+            let x = setInterval(() => {
+                if(i >= lines.length) { clearInterval(x); return; }
+                l.innerHTML += lines[i] + "<br>";
+                i++;
+            }, 500);
+        });
+
+        document.querySelector(".off").addEventListener("click", function(){
+            this.classList.add("activeBtn");
+            document.querySelector(".on").classList.remove("activeBtn");
+        });
+
+        function allowApp(){
+            document.getElementById("permissionModal").style.display = "none";
+        }
+        
+        function denyApp(){
+            location.reload();
+        }
+    </script>
+</body>
+</html>
